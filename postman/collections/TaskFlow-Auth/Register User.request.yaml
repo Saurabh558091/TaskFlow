@@ -1,0 +1,50 @@
+$kind: http-request
+name: Register User
+method: POST
+url: 'http://localhost:5000/api/auth/register'
+order: 1000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+  "name": "{{testName}}",
+  "email": "{{testEmail}}",
+  "password": "{{testPassword}}"
+}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      // Status code
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      // Success flag
+      pm.test("Response has success: true", function () {
+          const json = pm.response.json();
+          pm.expect(json.success).to.be.true;
+      });
+
+      // Token exists
+      pm.test("Response includes a JWT token", function () {
+          const json = pm.response.json();
+          pm.expect(json.token).to.be.a("string").and.to.have.length.above(0);
+      });
+
+      // User object fields
+      pm.test("User object has id, name and email", function () {
+          const { user } = pm.response.json();
+          pm.expect(user).to.have.property("id");
+          pm.expect(user).to.have.property("name");
+          pm.expect(user).to.have.property("email");
+      });
+
+      // Save token to environment for reuse
+      const json = pm.response.json();
+      if (json.token) {
+          pm.environment.set("authToken", json.token);
+      }

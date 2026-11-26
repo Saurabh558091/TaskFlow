@@ -1,0 +1,12 @@
+.login-message {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  color: #5b45d6;
+  font-weight: 600;
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

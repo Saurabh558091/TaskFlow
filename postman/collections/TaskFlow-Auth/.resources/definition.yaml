@@ -1,0 +1,3 @@
+$kind: collection
+name: TaskFlow Auth
+description: Authentication endpoints for the TaskFlow API
