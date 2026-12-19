@@ -1,138 +1,96 @@
-# TaskFlow – MERN Task Management Application
+# TaskFlow — Full-Stack Task Management Application
 
-TaskFlow is a full-stack task management application built with the MERN stack. It helps users organize daily work, track task completion, search and filter tasks, and manage due dates.
+TaskFlow is a MERN-based task management application with account registration, login, and per-user task management.
 
 ## Features
+- User registration and login with JWT authentication
+- Create, list, edit, complete, and delete tasks
+- Task categories, due dates, search, and status filters
+- Per-user task records stored in MongoDB
+- Dashboard with completed and pending task statistics
 
-- User registration and login
-- JWT-based authentication
-- MongoDB persistence
-- Create, view, edit, and delete tasks
-- Mark tasks as completed or pending
-- Search tasks by title
-- Filter tasks by status (All, Pending, Completed)
-- Set and edit task due dates and times
-- Dashboard with task progress overview
+## Tech stack
+- Frontend: React, Vite, React Router, Axios
+- Backend: Node.js, Express, Mongoose
+- Database: MongoDB
+- Authentication: JWT and bcryptjs
 
-## Tech Stack
+## Repository structure
+- `frontend/` — React application
+- `backend/` — Express API, routes, middleware, and Mongoose models
+- `postman/` — API collection (if present in the repository)
 
-**Frontend**
-- React
-- Vite
-- React Router
-- Axios
-- CSS
+## Prerequisites
+- Node.js 20.19 or later
+- npm
+- MongoDB connection string (local MongoDB or MongoDB Atlas)
 
-**Backend**
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- JSON Web Token (JWT)
-- bcryptjs
-- CORS and dotenv
+## Run locally
 
-## Project Structure
-
-```text
-TaskFlow/
-├── backend/
-│   ├── config/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
-│   ├── .env.example
-│   └── server.js
-├── frontend/
-│   ├── src/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── App.jsx
-│   └── package.json
-├── README.md
-└── TaskFlow_Presentation.pptx
-```
-
-## Run Locally
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/TaskFlow.git
-cd TaskFlow
-```
-
-### 2. Configure the backend
-
+### 1. Backend
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file in the `backend` folder:
-
+Copy `.env.example` to `.env` and fill in your own values:
 ```env
 PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_long_random_secret
+MONGO_URI=mongodb_connection_string
+JWT_SECRET=replace_with_a_long_random_secret
 ```
 
-Start the backend:
-
+Start the API:
 ```bash
-node server.js
+npm run dev
 ```
+The API health endpoint is `http://localhost:5000/health`.
 
-### 3. Configure the frontend
-
+### 2. Frontend
 Open a second terminal:
-
 ```bash
 cd frontend
 npm install
-npm run dev
 ```
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
+Copy `.env.example` to `.env`. For local development, the default API URL is already `http://localhost:5000/api`; set this only when using a different API:
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
 
-## API Endpoints
+Run:
+```bash
+npm run dev
+```
+Open the Vite URL printed in the terminal, usually `http://localhost:5173`.
+
+## Production deployment
+
+The frontend and backend must be deployed separately. GitHub Pages can host static frontend files, but it cannot run the Express server or MongoDB.
+
+1. Deploy the `backend/` directory to a Node.js hosting service.
+2. Configure backend environment variables `PORT`, `MONGO_URI`, and `JWT_SECRET` on that host.
+3. Deploy the `frontend/` directory to a static frontend host (for example, Vercel or Netlify).
+4. Set the frontend environment variable `VITE_API_BASE_URL` to the deployed backend URL ending in `/api`.
+5. Configure backend CORS to allow the deployed frontend origin.
+6. Test registration, login, task creation, editing, completion, deletion, and logout on the deployed site.
+
+Do not commit real `.env` files, database credentials, JWT secrets, or access tokens.
+
+## API routes
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/api/auth/register` | Register a user |
-| POST | `/api/auth/login` | Log in |
-| GET | `/api/tasks` | Get authenticated user's tasks |
+| POST | `/api/auth/register` | Register |
+| POST | `/api/auth/login` | Login |
+| GET | `/api/tasks` | List the signed-in user's tasks |
 | POST | `/api/tasks` | Create a task |
 | PUT | `/api/tasks/:id` | Update a task |
 | DELETE | `/api/tasks/:id` | Delete a task |
 
-Task endpoints require a valid JWT bearer token.
-
-## Production Build
-
-From the frontend folder:
-
-```bash
-npm run build
-```
-
-The production files are generated in `frontend/dist`.
-
-## Deployment Notes
-
-GitHub is used to host the source code. To make the full-stack application accessible online, deploy the frontend and backend to hosting services separately (for example, a static frontend host and a Node.js backend host), then configure the frontend API base URL and production environment variables.
-
-- Set `MONGO_URI` and `JWT_SECRET` as backend hosting environment variables.
-- Set the frontend API base URL to the deployed backend URL.
-- Configure backend CORS to allow the deployed frontend origin.
-- Never commit `.env`, database credentials, JWT secrets, or access tokens.
-
-## Security
-
-The `.env` file should remain private. Before pushing to GitHub, confirm that `.env` is listed in `.gitignore`. Commit an `.env.example` containing placeholder values only.
+Task routes require a JWT bearer token.
 
 ## Author
-
-**Your Name**
-
-Replace this with your name, GitHub profile, repository URL, and live demo URL before submission.
+**Saurabh Shukla**  
+GitHub: https://github.com/Saurabh558091  
+Repository: https://github.com/Saurabh558091/TaskFlow

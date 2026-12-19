@@ -144,59 +144,16 @@ const saveEditedTask = async () => {
   }
 };
   const deleteTask = async (id) => {
-    const startEditing = (task) => {
-  console.log("EDIT CLICKED:", task);
+    try {
+      await API.delete(`/tasks/${id}`);
+      setTasks((prevTasks) => prevTasks.filter((task) => task._id !== id));
+      setError("");
+    } catch (error) {
+      console.log("DELETE TASK ERROR:", error);
+      setError(error.response?.data?.message || "Task delete nahi ho paaya.");
+    }
+  };
 
-  setEditingTask(task._id);
-  setEditTitle(task.title || "");
-  setEditCategory(task.category || "Personal");
-};
-const saveEditedTask = async () => {
-  if (!editTitle.trim()) {
-    setError("Task title cannot be empty.");
-    return;
-  }
-
-  try {
-    const response = await API.put(`/tasks/${editingTask}`, {
-      title: editTitle.trim(),
-      category: editCategory,
-    });
-
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task._id === editingTask ? response.data.task : task
-      )
-    );
-
-    setEditingTask(null);
-    setEditTitle("");
-    setEditCategory("Personal");
-    setError("");
-  } catch (error) {
-    console.log("EDIT TASK ERROR:", error);
-    setError(
-      error.response?.data?.message ||
-      "Task update nahi ho paaya."
-    );
-  }
-};
-  try {
-    await API.delete(`/tasks/${id}`);
-
-    setTasks((prevTasks) =>
-      prevTasks.filter((task) => task._id !== id)
-    );
-
-    setError("");
-  } catch (error) {
-    console.log("DELETE TASK ERROR:", error);
-    setError(
-      error.response?.data?.message ||
-      "Task delete nahi ho paaya."
-    );
-  }
-};
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
   return (
